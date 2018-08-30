@@ -75,6 +75,31 @@ describe('get app information', () => {
 });
 ```
 
+返回
+
+```
+{
+	errors: [],
+	data: {
+		app: {
+			ownerAddress: '86248535534919506cc130b21a32383cf36c5b6a',
+			name: 'Test APP Thu Aug 30 2018 22:49:12 GMT+0800 (CST)',
+			description: 'This is a testing app.',
+			url: 'http://xxxx.com',
+			logo: 'http://xxxx.com/logo.png',
+			type: 'STANDARD',
+			publishKey: '02589aef4eb8da6ca96d1216bcb59cc4b10f4197f3776dcb10cddae378e075f20b',
+			status: 'AVAILABLE',
+			createdAt: '2018-08-30T14:50:03.000Z',
+			updatedAt: '2018-08-30T14:50:03.000Z',
+			privateKey: '0505022bab1381b20b7d77be00333e638471a0495119d5de4b0ca0ca846ab501',
+			address: '4cd9aaf827b0a846a62e8ec04bcc75523daa5ca5'
+		}
+	},
+	success: true
+}
+```
+
 ## 更新 App
 
 ```
@@ -99,6 +124,8 @@ describe('update app', () => {
 });
 ```
 
+返回值同上
+
 ## 删除 App
 
 ```
@@ -117,3 +144,5 @@ describe('delete app', () => {
     });
 });
 ```
+
+返回值同上

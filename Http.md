@@ -40,3 +40,17 @@ const getAuthHeader = (path, payload, _keystore, password) => {
     };
 }
 ```
+
+将请求`path`和`参数`按照指定格式，hash之后进行签名即可。
+格式如下：
+```
+{
+	path: '/apps',
+	payload: {
+		name: 'Test APP Thu Aug 30 2018 23:17:18 GMT+0800 (CST)',
+		description: 'This is a testing app.',
+		url: 'http://xxxx.com',
+		logo: 'http://xxxx.com/logo.png'
+	}
+}
+```

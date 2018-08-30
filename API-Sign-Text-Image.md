@@ -75,3 +75,23 @@ describe('get file by rId', () => {
 });
 ```
 
+返回
+
+```
+{
+	errors: [],
+	data: {
+		txes: [{
+			id: 1829,
+			data: '{"msghash":"3672d5afaa1816b5a1ddfcdaeed1ec60113e531008271eca4b8c06d4d88ced2b","sig":"3fe1b6673ad670c57972d68c1cd7124fa004972b0b19f808a1dc2b239b02d949bffb883608e98575bf343f9127b39e435fb90edb7f4d58473f52a511e6cf67df0","address":"ee6ddad145f681fd5bd19eca003c9d204d214471","service":"p1s","uuid":"36/72/3672d5afaa1816b5a1ddfcdaeed1ec60113e531008271eca4b8c06d4d88ced2b.png","ver":2}',
+			createdAt: '2018-08-30T15:00:52.000Z',
+			address: 'ee6ddad145f681fd5bd19eca003c9d204d214471',
+			rId: 'a8d10e7aa69972240197462343cb28f5791f1e2570035dd3881baee55eec479f',
+			msghash: '3672d5afaa1816b5a1ddfcdaeed1ec60113e531008271eca4b8c06d4d88ced2b',
+			version: '2'
+		}]
+	},
+	success: true
+}
+```
+

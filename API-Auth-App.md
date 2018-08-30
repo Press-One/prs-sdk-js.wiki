@@ -43,6 +43,27 @@ describe('auth app', () => {
 });
 ```
 
+返回
+
+```
+{
+	errors: [],
+	data: {
+		appAuthentication: {
+			id: 348,
+			userAddress: 'ee6ddad145f681fd5bd19eca003c9d204d214471',
+			status: 'VERIFIED',
+			createdAt: '2018-08-30T14:51:35.000Z',
+			updatedAt: '2018-08-30T14:51:35.000Z',
+			signature: '3e96140ff98f1b4bad2b33ba507ade18bc4da766249e107ab925887409f52103c30eaae71a52fe1179547d65a7e8cd49bdf069eeb7aba9496614465222458d8f1',
+			appAddress: 'c609224f9590e60fae1723ad4d612c2db1a41595',
+			authAddress: 'c022f71ebf00fc1ad829d9fe3b60ecafd340b216'
+		}
+	},
+	success: true
+}
+```
+
 ## 取消授权 App
 
 ```
@@ -70,4 +91,25 @@ describe('deauth app', () => {
         ).send(data).expect(200, done);
     });
 });
+```
+
+返回
+
+```
+{
+	errors: [],
+	data: {
+		appAuthentication: {
+			id: 349,
+			userAddress: 'ee6ddad145f681fd5bd19eca003c9d204d214471',
+			status: 'CANCELED',
+			createdAt: '2018-08-30T14:51:39.000Z',
+			updatedAt: '2018-08-30T14:51:39.000Z',
+			signature: '6304a3e7324dde4f1525ac8c0d396377333c5d938f1cb4ca589353c0e6f651d0141f65c68be7d861b1a8ade128c1c90b2de97c3d8f07f353130d56d8b38312090',
+			appAddress: 'c609224f9590e60fae1723ad4d612c2db1a41595',
+			authAddress: 'c022f71ebf00fc1ad829d9fe3b60ecafd340b216'
+		}
+	},
+	success: true
+}
 ```
