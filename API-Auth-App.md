@@ -1,50 +1,23 @@
-# 授权
+# 授权/取消授权 DApp
 
-用户注册 PRESS.one 帐号时候，会创建出第一对密钥，我们称之为用户根密钥。
-授权 App 是指 PRESS.one 用户可以生成一份新密钥对，授权给 DApp 使用，从而使得 DApp 拥有签名和提交交易，提交合约的能力。
-用户可以使用自己的根密钥来授权或吊销第三方密钥。
-授权之后的密钥对，和用户在 PRESS 系统内第一对密钥的权限是相同的。唯一的区别在于，它们生成的时间戳不同。
+PRESS.one 用户注册帐号时候，会创建出第一对密钥，我们称之为用户根密钥。用户可以使用根密钥，通过数字签名的方式，授权 DApp 生成一对新秘钥，这对新秘钥由 DApp 保管，这对新秘钥拥有签名和提交交易，提交合约的能力。
 
-## 创建秘钥对
+授权之后的第三方密钥对，和用户在 PRESS.one 系统内根密钥的权限是相同的。唯一的区别在于，它们生成的时间戳不同。用户可以使用自己的根密钥来授权或吊销第三方密钥。
 
-```
-/**
- * 创建新密钥
- */
-let keyPair    = utility.createKeyPair({dump: true});
-```
 
-## 获取 keystore
 
-可以通过 PRESSone 用户的注册邮箱以及密码，获取到用户的 keystore。
+### 授权 DApp
 
-```
-/**
- * 获取 keyostore
- */
-describe('get keystore', function(){
-    it('should return a 200 response', function(done) {
-        global.api.post(
-            '/api/keystore/login'
-        ).send({ payload: {
-            email        : user.email,
-            passwordHash : utility.hashPassword(user.email, user.password),
-        } }).set('Accept', 'application/json')
-        .expect(200)
-        .end(function(err, res){
-            res.status.should.equal(200);
-            res.body.data.length.should.equal(1);
-            done();
-        });
-    });
-});
-```
+授权流程：
 
-## 授权 App
+1. PRESS.one 用户使用注册邮箱及密码，通过 [获取 KeyStore API](/Press-One/Third-Party-APP-SDK/wiki/API-Create-App) 获取到用户的 Keystore 文件。
+2. DApp 生成一对新秘钥。 **秘钥对的创建**可以参考[基础知识](/Press-One/Third-Party-APP-SDK/wiki/Base)。
+3. 使用密码解密 Keystore 文件得到私钥。
+4. 使用私钥对授权信息进行签名，签名成功即为授权成功。（授权信息包括 DApp address、新秘钥对 address）
 
-生成一份新秘钥对，授权给 DApp 使用。
+具体实现如下：
 
-```
+```javascript
 /**
  * 创建新密钥，并授权 app，可通过此密钥签名文件，发布信息
  */
@@ -73,7 +46,7 @@ describe('auth app', () => {
 
 返回
 
-```
+```json
 {
 	errors: [],
 	data: {
@@ -92,9 +65,11 @@ describe('auth app', () => {
 }
 ```
 
-## 取消授权 App
 
-```
+
+### 取消授权 App
+
+```javascript
 /**
  * 取消对 app 的授权，将不能再通过此密钥签名新文件
  */
@@ -123,7 +98,7 @@ describe('deauth app', () => {
 
 返回
 
-```
+```json
 {
 	errors: [],
 	data: {
