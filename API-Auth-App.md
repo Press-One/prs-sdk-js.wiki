@@ -8,14 +8,39 @@ PRESS.one 用户注册帐号时候，会创建出第一对密钥，我们称之�
 
 ### 授权 DApp
 
+PRESS.one 用户可以通过此 API 授权 DApp，使 DApp 拥有签名和提交交易，提交合约的能力。
+
+```javascript
+POST /api/apps/authenticate
+
+//Header
+{
+    "X-Po-Auth-Address": "{{address}}",
+    "X-Po-Auth-Msghash": "{{msghash}}",
+    "X-Po-Auth-Sig": "{{sig}}"
+}
+
+// Body
+"data": {
+    "payload": {
+        "appAddress": "{{DApp 的 Address}}", 
+        "authAddress": "{{新秘钥对的 Address}}", 
+        "authorized": true
+    },
+    "sig": "{{签名}}"
+}
+```
+
+
+
 授权流程：
 
-1. PRESS.one 用户使用注册邮箱及密码，通过 [获取 KeyStore API](/Press-One/Third-Party-APP-SDK/wiki/API-Create-App) 获取到用户的 Keystore 文件。
+1. PRESS.one 用户使用注册邮箱及密码，通过 [KeyStore API](/Press-One/Third-Party-APP-SDK/wiki/API-Create-App) 获取用户的 Keystore 文件。
 2. DApp 生成一对新秘钥。 **秘钥对的创建**可以参考[基础知识](/Press-One/Third-Party-APP-SDK/wiki/Base)。
 3. 使用密码解密 Keystore 文件得到私钥。
 4. 使用私钥对授权信息进行签名，签名成功即为授权成功。（授权信息包括 DApp address、新秘钥对 address）
 
-具体实现如下：
+对应的 test case 如下:
 
 ```javascript
 /**
@@ -44,9 +69,9 @@ describe('auth app', () => {
 });
 ```
 
-返回
+返回值
 
-```json
+```javascript
 {
 	errors: [],
 	data: {
@@ -68,6 +93,31 @@ describe('auth app', () => {
 
 
 ### 取消授权 App
+
+用户可以使用自己的根密钥来吊销第三方密钥。
+
+```javascript
+POST /api/apps/deauthenticate
+
+//Header
+{
+    "X-Po-Auth-Address": "{{address}}",
+    "X-Po-Auth-Msghash": "{{msghash}}",
+    "X-Po-Auth-Sig": "{{sig}}"
+}
+
+// Body
+"data": {
+    "payload": {
+        "appAddress": "{{DApp 的 Address}}", 
+        "authAddress": "{{新秘钥对的 Address}}", 
+        "authorized": false
+    },
+    "sig": "{{签名}}"
+}
+```
+
+对应的 test case 如下:
 
 ```javascript
 /**
@@ -96,9 +146,9 @@ describe('deauth app', () => {
 });
 ```
 
-返回
+返回值
 
-```json
+```javascript
 {
 	errors: [],
 	data: {

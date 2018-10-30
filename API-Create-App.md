@@ -13,6 +13,18 @@
 用户的 Keystore 文件托管在PRESS.one 上，用户可以通过注册邮箱、密码获取到 Keystore。
 
 ```javascript
+POST /api/keystore/login
+
+// Body
+"payload": {
+	"email": "account@press.one", 
+	"passwordHash": {{邮箱与密码的 hash 值}}
+}
+```
+
+对应的 test case 如下:
+
+```javascript
 /**
  * 获取 keyostore
  */
@@ -32,11 +44,16 @@ describe('get keystore', function(){
         });
     });
 });
+
+const hashPassword = (email, password) =>{
+    const msghash = keccak256(password + email);
+    return msghash;
+}
 ```
 
-返回值
+响应
 
-```json
+```javascript
 {
   "errors": [],
   "data": [
@@ -58,6 +75,27 @@ describe('get keystore', function(){
 ### 创建 DApp
 
 PRESS.one 使用数字签名进行鉴权，具体使用方法参考 [API 调用规则](/Press-One/Third-Party-APP-SDK/wiki/Http)。
+
+```javascript
+POST /api/apps
+
+//Header
+{
+    "X-Po-Auth-Address": "{{address}}",
+    "X-Po-Auth-Msghash": "{{msghash}}",
+    "X-Po-Auth-Sig": "{{sig}}"
+}
+
+// Body
+"payload": {
+	"name": "DApp 名称", 
+	"description": "DApp 描述", 
+	"url": "https://xxxx.com", 
+	"logo": "https://xxxx.com/logo.png"
+}
+```
+
+对应的 test case 如下:
 
 ```javascript
 /**
@@ -85,7 +123,7 @@ describe('create app', () => {
 ```
 返回
 
-```
+```javascript
 {
 	errors: [],
 	data: {
@@ -114,7 +152,20 @@ describe('create app', () => {
 
 创建 App 成功之后，会返回 `App address`，可通过 `address` 来获取 App 详情。
 
+```javascript
+GET /api/apps/:appAddress
+
+//Header
+{
+    "X-Po-Auth-Address": "{{address}}",
+    "X-Po-Auth-Msghash": "{{msghash}}",
+    "X-Po-Auth-Sig": "{{sig}}"
+}
 ```
+
+对应的 test case 如下:
+
+```javascript
 /**
  * 获取 APP 基本信息
  */
@@ -131,36 +182,36 @@ describe('get app information', () => {
 });
 ```
 
-返回
-
-```
-{
-	errors: [],
-	data: {
-		app: {
-			ownerAddress: '86248535534919506cc130b21a32383cf36c5b6a',
-			name: 'Test APP Thu Aug 30 2018 22:49:12 GMT+0800 (CST)',
-			description: 'This is a testing app.',
-			url: 'http://xxxx.com',
-			logo: 'http://xxxx.com/logo.png',
-			type: 'STANDARD',
-			publishKey: '02589aef4eb8da6ca96d1216bcb59cc4b10f4197f3776dcb10cddae378e075f20b',
-			status: 'AVAILABLE',
-			createdAt: '2018-08-30T14:50:03.000Z',
-			updatedAt: '2018-08-30T14:50:03.000Z',
-			privateKey: '0505022bab1381b20b7d77be00333e638471a0495119d5de4b0ca0ca846ab501',
-			address: '4cd9aaf827b0a846a62e8ec04bcc75523daa5ca5'
-		}
-	},
-	success: true
-}
-```
+返回值同上
 
 
 
 ### 更新 DApp
 
+可以通过此 API，更新 DApp 的名称、描述、URL、Logo。
+
+```javascript
+POST /api/apps/:appAddress
+
+//Header
+{
+    "X-Po-Auth-Address": "{{address}}",
+    "X-Po-Auth-Msghash": "{{msghash}}",
+    "X-Po-Auth-Sig": "{{sig}}"
+}
+
+// Body
+"payload": {
+	"name": "DApp 名称", 
+	"description": "DApp 描述", 
+	"url": "https://xxxx.com", 
+	"logo": "https://xxxx.com/logo.png"
+}
 ```
+
+对应的 test case 如下:
+
+```javascript
 /**
  * 更新 APP 基本信息
  */
@@ -188,7 +239,20 @@ describe('update app', () => {
 
 ### 删除 DApp
 
+```javascript
+POST /api/apps/:appAddress/delete
+
+//Header
+{
+    "X-Po-Auth-Address": "{{address}}",
+    "X-Po-Auth-Msghash": "{{msghash}}",
+    "X-Po-Auth-Sig": "{{sig}}"
+}
 ```
+
+
+
+```javascript
 /**
  * 删除 APP
  */

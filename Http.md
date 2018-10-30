@@ -1,26 +1,14 @@
 # API 调用规则
 
-规范使用 GET, DELETE, POST, PUT 方法。
-
-API 规范使用 HTTP 状态码：
-
-* 200 一切正常。
-* 400 参数不合法。
-* 401 鉴权不通过。
-* 403 无权限访问。
-* 404 东西可能已经被删了。
-* 409 有东西冲突。
-* 500 服务端出错了。
 
 
+### 请求格式
 
-### POST 参数格式
-
-对于 POST 请求，请求主体必须是 `JSON` 格式，而且 HTTP Header 的 Content-Type 需要设置为 `application/json`。
+对于 `POST` 和 `PUT`请求，请求主体必须使用指定的 `JSON` 格式，而且 HTTP Header 的 Content-Type 需要设置为 `application/json`。
 
 格式如下: 
 
-```json
+```javascript
 payload: {
     name: 'Test APP Thu Aug 30 2018 23:17:18 GMT+0800 (CST)',
     description: 'This is a testing app.',
@@ -31,17 +19,17 @@ payload: {
 
 
 
-### 鉴权
+### 用户验证
 
-请求的鉴权是通过数字签名来进行的，将请求的消息加密之后通过 HTTP Header 进行传递，/utility.js 文件中有具体的实现方法 `getAuthHeader`，具体参数如下表：
+用户的权限验证通过 HTTP header 来进行，**X-Po-Auth-Address** 是指当前用户的 Address，**X-Po-Auth-Msghash** 是指传递消息的 hash 值，**X-Po-Auth-Sig** 是指使用私钥对消息 hash 进行椭圆加密值得到的数字签名。
 
-| Key | Value |
-| --- | --- |
-| X-Po-Auth-Address | 用户 address |
-| X-Po-Auth-Msghash | 消息的 hash |
-| X-Po-Auth-Sig  | 签名  |
+| Key               | Value                                            |
+| ----------------- | ------------------------------------------------ |
+| X-Po-Auth-Address | 当前用户的 Address                               |
+| X-Po-Auth-Msghash | 传递消息的 hash 值                               |
+| X-Po-Auth-Sig     | 使用私钥对消息 hash 进行椭圆加密值得到的数字签名 |
 
-以下是主要流程：
+/utility.js 文件中有具体的实现方法 `getAuthHeader`，以下是主要流程：
 
 1. 将请求`path`和`参数`按照指定格式进行组合。
 2. 将组合之后的消息，按照指定算法进行排序。
@@ -95,7 +83,7 @@ const signByMsghash = (msghash, privatekey) => {
 
 #### 指定格式
 
-```json
+```javascript
 {
 	path: '/apps',
 	payload: {
@@ -153,7 +141,7 @@ const rawRollObject = object => {
 
 示例：
 
-```json
+```javascript
 //排序前
 {
 	path: '/apps',
