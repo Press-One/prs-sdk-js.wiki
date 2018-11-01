@@ -17,7 +17,7 @@
 
 ### 签名图文混排文件
 
-```
+```javascript
 /**
  * 签名图文混排文件
  */
@@ -77,7 +77,7 @@ describe('get file by rId', () => {
 
 返回
 
-```
+```javascript
 {
 	errors: [],
 	data: {
