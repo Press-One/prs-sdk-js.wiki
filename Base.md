@@ -130,7 +130,7 @@ PRESS.one 使用的 keystore 格式是  [eth 标准格式](https://theethereum.w
       "iv":"cabce7fb34e4881870a2419b93f6c796"
     },
     "kdf":"scrypt",
-    "kdfparams"{
+    "kdfparams":{
       "dklen":32,
       "n":262144,
       "p":1,
